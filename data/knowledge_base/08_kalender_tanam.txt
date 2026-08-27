@@ -1,0 +1,18 @@
+[DOKUMEN DEMO — ringkasan pengetahuan agronomi umum; ganti dengan PDF Kementan/FAO asli untuk versi final]
+JUDUL: Kalender Tanam dan Fase Pertumbuhan
+TOPIK: kalender tanam fase pertumbuhan
+
+== Padi sawah irigasi (siklus ~110 hari) ==
+Fase vegetatif: hari 0-55 (perakaran, anakan). Fase generatif: hari 56-85 (pengembangan malai, pembungaan hari 65-70 — masa kritis air). Fase pemasakan: hari 86-110. Kc: awal 1.05, tengah 1.20, akhir 0.90.
+
+== Jagung (siklus ~100 hari) ==
+Vegetatif: hari 0-50 (tasseling hari 45-55). Generatif: 51-80 (silking — masa kritis air paling tajam). Pemasakan: 81-100. Kc: 0.30 / 1.20 / 0.60.
+
+== Sawi (siklus ~45 hari) ==
+Vegetatif: 0-25 (pembentukan roset daun). Generatif: 26-38 (penebalan daun, siap panen 35-45). Kc: 0.70 / 1.05 / 0.95.
+
+== Implikasi manajemen air ==
+Masa kritis kekurangan air: padi saat pembungaan-malai; jagung saat silking; sawi relatif toleran tapi butuh pasokan stabil karena akar dangkal. Jika air terbatas, prioritaskan zona pada fase generatif.
+
+== Musim tanam Indonesia (Jawa Barat) ==
+Musim hujan Oktober-Maret (puncak Desember-Januari); musim kemarau April-September. Tanam padi awal musim hujan (Oktober-November) agar generatif bertemu curah hujan tinggi.

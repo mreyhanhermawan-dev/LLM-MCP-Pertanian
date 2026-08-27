@@ -1,0 +1,21 @@
+[DOKUMEN DEMO — ringkasan pengetahuan agronomi umum; ganti dengan PDF Kementan/FAO asli untuk versi final]
+JUDUL: Hama Utama dan Pengendaliannya
+TOPIK: hama penggerek wereng ulat
+
+== Wereng Batang Cokelat (padi) ==
+Gejala: tanaman mengering seperti terbakar dari tengah sawah (hopperburn), ada lapisan madu hitam.
+Pengendalian: varietas tahan, insektisida sistemik bila populasi >5 ekor/tanaman, atur jarak tanam, tanam serentak.
+
+== Ulat Grayak (jagung & sayuran) ==
+Gejala: daun berlubang tidak beraturan, ada kotoran halus; menyerang malai dan tongkol muda jagung.
+Pengendalian: pestisida hayati metarhizium/spinetoram, telur dikumpulkan, tanaman refugia di tepi lahan.
+
+== Penggerek Batang (jagung) ==
+Gejala: lubang masuk bulat dengan serbuk gergaji di pangkal daun, batang patah.
+Pengendalian: musnahkan sisa tanaman setelah panen, insektisida granul karbofuran pada jantung daun saat serangan awal.
+
+== Kutu Daun / Thrips (sayuran) ==
+Gejala: daun keriting, menguning, bercak putih perak pada thrips.
+Pengendalian: semprot air sabun lembut untuk serangan ringan, kunyit kuning perangkap, insektisida nabati nimba.
+
+Catatan: diagnosis pasti memerlukan pemeriksaan langsung; gejala serupa antara keracunan herbisida, kekurangan hara, dan serangan hama.

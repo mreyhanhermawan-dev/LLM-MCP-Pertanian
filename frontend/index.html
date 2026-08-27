@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asisten Pertanian Cerdas — LangGraph + MCP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>🌾 Asisten Pertanian Cerdas</h1>
+    <p class="sub">AI Agent · LangGraph · Model Context Protocol · Human-in-the-Loop</p>
+  </div>
+  <div class="badges">
+    <span id="model-badge" class="badge">qwen2.5:3b</span>
+    <span class="badge badge-green" id="conn-badge">menghubungkan…</span>
+  </div>
+</header>
+
+<main class="grid">
+  <!-- KIRI : ZONA -->
+  <section class="col-left">
+    <h2>Kondisi Zona</h2>
+    <div id="zones" class="zones"></div>
+
+    <h2>Riwayat Irigasi <span id="hist-zone-label"></span></h2>
+    <table class="tbl" id="history-table">
+      <thead><tr><th>Waktu</th><th>Aksi</th><th>Durasi</th><th>Volume</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- KANAN : KONSULTASI -->
+  <section class="col-right">
+    <h2>Konsultasi</h2>
+    <form id="query-form" class="query-form">
+      <input id="query-input" type="text"
+        placeholder="Contoh: Apakah zona 1 perlu disiram hari ini?" autocomplete="off">
+      <button type="submit" id="btn-ask">Tanya Agent</button>
+    </form>
+
+    <div id="log" class="log">
+      <div class="hint">
+        <p><b>Contoh pertanyaan:</b></p>
+        <ul>
+          <li>Zona 1 perlu disiram?</li>
+          <li>Kondisi keseluruhan zona 2?</li>
+          <li>Daun padi saya ada bercak coklat berbentuk mata, kenapa?</li>
+          <li>Kapan pupuk urea untuk jagung fase vegetatif?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<template id="tpl-review">
+  <div class="card review">
+    <div class="card-head">⏸️ Menunggu Keputusan Anda <small>(Human-in-the-Loop)</small></div>
+    <div class="rec-line"></div>
+    <div class="explain"></div>
+    <details class="support"><summary>Data pendukung dari MCP tools</summary><pre></pre></details>
+    <div class="modify-row hidden">
+      <label>Durasi siram (menit): <input type="number" min="5" max="60" value="20"></label>
+    </div>
+    <div class="actions">
+      <button class="btn ok">✔ Setuju &amp; Eksekusi</button>
+      <button class="btn edit">✎ Ubah Durasi</button>
+      <button class="btn no">✖ Tolak</button>
+    </div>
+  </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

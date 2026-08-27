@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment & secrets
+.env
+
+# Data yang dibangkitkan saat runtime
+data/database.db
+data/nasa_power/*.json
+src/evaluation/results/*.csv
+src/evaluation/results/*.json
+
+# OS / Editor
+Thumbs.db
+Desktop.ini
+.obsidian/workspace*

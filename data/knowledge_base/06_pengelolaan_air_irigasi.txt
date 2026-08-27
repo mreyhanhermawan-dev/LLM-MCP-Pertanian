@@ -1,0 +1,20 @@
+[DOKUMEN DEMO — ringkasan pengetahuan agronomi umum; ganti dengan PDF Kementan/FAO asli untuk versi final]
+JUDUL: Pengelolaan Air Irigasi Lahan Kecil
+TOPIK: irigasi pengelolaan air
+
+== Prinsip umum ==
+- Siram ketika air tersedia tanah mendekati ambil-habis yang diijinkan (depletion maksimum). Untuk sebagian besar sayuran ambangnya 40-50% air tersedia; jagung 55%; stres air paling merugikan pada fase generatif.
+- Irigasi mendalam jarang lebih baik daripada siraman dangkal sering untuk akar dangkal; untuk jagung/padi, irigasi dalam memicu akar tumbuh dalam.
+- Hindari menyiram jika hujan signifikan diprediksi dalam beberapa jam ke depan — selain boros air, tanah jenuh memicu busuk akar dan pencucian hara.
+
+== Indikator praktis kelembaban ==
+Kering (<25% tersedia): tanah tidak dapat dibentuk gumpal, retak. Agak kering (25-45%): dapat dibentuk tetapi hancur mudah. Lembab (45-70%): gumpal padat. Sangat lembab (>70%): air keluar saat diremas.
+
+== Waktu penyiraman ==
+Terbaik pagi hari (06.00-09.00). Menyiram sore/malam meningkatkan risiko jamur karena daun basah semalaman. Pada suhu tinggi siang hari, penguapan bisa mencapai 6-8 mm/hari.
+
+== Konservasi ==
+Aplikasi mulsa menurunkan kebutuhan irigasi 20-30%. Drainase lahan sawah harus dibersihkan agar genangan tak merendam pangkal batang sayuran.
+
+== Pedoman referensi ==
+FAO Irrigation & Drainage Paper 56 (kebutuhan air tanaman); Peraturan Menteri PU No.12/PRT/M/2015 tentang kriteria perencanaan irigasi.

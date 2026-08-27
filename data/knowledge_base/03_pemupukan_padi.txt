@@ -1,0 +1,17 @@
+[DOKUMEN DEMO — ringkasan pengetahuan agronomi umum; ganti dengan PDF Kementan/FAO asli untuk versi final]
+JUDUL: Panduan Pemupukan Tanaman Padi
+TOPIK: pemupukan padi
+
+== Dosis umum per hektar (padi sawah irigasi) ==
+Urea 200-250 kg; SP36 75-100 kg; KCl 50-75 kg. Sesuaikan dengan status hara tanah hasil analisis tanah.
+
+== Jadwal pemberian ==
+1. Pemupukan dasar (saat olah tanah/sebelum tanam): seluruh SP36 dan KCl ditabur rata, dicampur tanah.
+2. Pemupukan pertama (umur 10-15 hari setelah tanam / HST): separuh dosis urea.
+3. Pemupukan kedua (umur 35-40 HST, fase vegetatif maksimum): separuh urea sisanya.
+4. Opsional fase generatif (umur 55-60 HST): tambahan urea kecil bila daun pucat kuning.
+
+== Prinsip penting ==
+- Jaga lapisan air 2-3 cm saat pemupukan urea agar larut merata; jangan memupuk saat sawah kering.
+- Kelebihan nitrogen memicu penyakit blas dan rebah; ikuti tabel warna daun (LCC) bila tersedia.
+- Fase generatif adalah masa kritis kekurangan air: stres air pada tahap ini menurunkan jumlah gabah per malai secara signifikan.

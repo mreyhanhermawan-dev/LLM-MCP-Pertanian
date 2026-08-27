@@ -1,0 +1,16 @@
+[DOKUMEN DEMO — ringkasan pengetahuan agronomi umum; ganti dengan PDF Kementan/FAO asli untuk versi final]
+JUDUL: Panduan Pemupukan Tanaman Jagung
+TOPIK: pemupukan jagung
+
+== Dosis umum per hektar ==
+Urea 250-300 kg; SP36 100 kg; KCl 50-100 kg; tambahkan pupuk kandang 5-10 ton bila tersedia.
+
+== Jadwal pemberian ==
+1. Dasar (sebelum/bersamaan tanam): seluruh SP36 dan KCl.
+2. Pertama (umur 7-14 HST): 1/3 - 1/2 dosis urea, diletakkan dalam larutan gembor 5 cm dari batang.
+3. Kedua (umur 28-35 HST, mendekati fase generatif): sisanya urea. Ini pemupukan paling menentukan hasil karena jagung menyerap ~60% hara menjelang pembungaan.
+
+== Prinsip penting ==
+- Jangan menempelkan pupuk pada batang; beri jarak 5-10 cm untuk menghindari luka.
+- Jagung rentan kekurangan air pada 10 hari sebelum dan sesudah pembungaan (fase generatif); jika kering berkepanjangan, prioritaskan irigasi fase ini.
+- Gejala daun bawah kemerahan-ungu menandakan fosfor kurang; daun tepi kering seperti terbakar menandakan kalium kurang.

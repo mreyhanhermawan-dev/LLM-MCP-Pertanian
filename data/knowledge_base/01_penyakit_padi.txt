@@ -1,0 +1,19 @@
+[DOKUMEN DEMO — ringkasan pengetahuan agronomi umum; ganti dengan PDF Kementan/FAO asli untuk versi final]
+JUDUL: Penyakit Utama Tanaman Padi dan Penanggulangannya
+TOPIK: penyakit padi
+
+== Bercak Coklat (Helminthosporium oryzae / Bipolaris oryzae) ==
+Gejala: bercak coklat kecil sampai besar berbentuk mata pada daun, tepi bercak kekuningan atau kemerahan. Menyerang daun, gabah, dan malai. Muncul saat tanaman kekurangan hara (terutama kalium), tanah terlalu basah atau kekurangan air.
+Penanggulangan: gunakan benih sehat, perbaiki drainase, jaga kesuburan tanah dengan pupuk seimbang NPK, semprot fungisida berbahan aktif mankozebu atau propikonazol bila serangan >10%.
+
+== Blas / Kareng (Pyricularia oryzae) ==
+Gejala: bercak belah ketupat di tengahnya abu-abu tepi coklat pada daun; pada malai menyebabkan malai patah/beras hampa. Berkembang pesat saat cuaca lembap (>90%), kabut pagi, suhu 20-30 derajat, dan pemupukan nitrogen berlebihan.
+Penanggulangan: kurangi dosis nitrogen, atur jarak tanam agar sirkulasi udara baik, fungisida trisiklazol/isoprotiliolan saat gejala awal muncul.
+
+== Tungro (virus RTBV+RTSV, vektor wereng hijau) ==
+Gejala: tanaman kerdil, daun menguning mulai dari ujung, pertumbuhan malai tertunda. Tersebar oleh wereng hijau (Nephotettix spp).
+Penanggulangan: tanam varietas tahan (Inpari 1-13 sebagian tahan), pengendalian vektor insektisida sistemik, cabut dan musnahkan tanaman sakit, tanam serentak.
+
+== Hawar Pelepah (Rhizoctonia solani) ==
+Gejala: bercak hijau keabu-abuan berbentuk lensa pada pelepah dekat permukaan air.
+Penanggulangan: jaga kerapatan populasi, hindari nitrogen berlebih, fungisida validamisin atau heksakonazol.

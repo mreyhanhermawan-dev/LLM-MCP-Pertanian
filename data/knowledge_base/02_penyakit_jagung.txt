@@ -1,0 +1,21 @@
+[DOKUMEN DEMO — ringkasan pengetahuan agronomi umum; ganti dengan PDF Kementan/FAO asli untuk versi final]
+JUDUL: Penyakit Utama Tanaman Jagung dan Penanggulangannya
+TOPIK: penyakit jagung
+
+== Bulai / Palea Putih (Peronosclerospora maydis) ==
+Gejala: daun bergaris putih-kuning seperti klorosis dari pangkal ke ujung, tanaman kerdil, tidak berbuah sempurna. Spora menyebar saat malam lembap.
+Penanggulangan: cabut musnahkan tanaman sakit, gunakan varietas tahan, rotasi tanaman, atur waktu tanam awal musim.
+
+== Karat Daun (Puccinia polysora) ==
+Gejala: bintil-bintil kecil coklat keemasan seperti karat di kedua permukaan daun, daun cepat mengering.
+Penanggulangan: fungisida triazol (misal tebukonazol) saat gejala awal, pilih varietas toleran, jaga nutrisi seimbang.
+
+== Bercak Daun Gray Leaf Spot (Cercospora zeae-maydis) ==
+Gejala: bercak memanjang abu-abu kecoklatan dibatasi urat daun sehingga tampak persegi.
+Penanggulangan: rotasi, olah tanah membekas sisa jerami, fungisida azoksistrobin bila serangan meluas.
+
+== Busuk Tongkol (Fusarium spp) ==
+Gejala: tongkol berjamur putih-merah muda, biji rusak. Dipicu luka lubang penggerek tongkol dan kelembapan tinggi saat masak.
+Penanggulangan: kendalikan hama penggerek, panen tepat waktu, hindari kerapatan tanam tinggi.
+
+Catatan umum: gejala layu menguning yang menyeluruh juga bisa disebabkan kekurangan air atau akar tergenang — periksa kondisi tanah sebelum menyimpulkan penyakit.

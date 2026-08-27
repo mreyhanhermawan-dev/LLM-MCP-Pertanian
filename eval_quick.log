@@ -1,0 +1,10 @@
+﻿.\.venv\Scripts\python.exe : D:\ILKOM\PROJECT MCP PERTANIAN\scripts\run_eval_quick.py:9: RuntimeWarning: coroutine 
+'main' was never awaited
+At line:1 char:1
++ .\.venv\Scripts\python.exe scripts/run_eval_quick.py 2>&1 | Out-File  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\ILKOM\PROJEC...s never awaited:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  main()
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback

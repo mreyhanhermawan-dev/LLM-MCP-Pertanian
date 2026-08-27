@@ -1,0 +1,16 @@
+[DOKUMEN DEMO — ringkasan pengetahuan agronomi umum; ganti dengan PDF Kementan/FAO asli untuk versi final]
+JUDUL: Panduan Pemupukan Sayuran Daun (Sawi, Kangkung, Bayam)
+TOPIK: pemupukan sayuran
+
+== Dosis umum per hektar ==
+Pupuk kandang matang 10-20 ton sebagai dasar; urea 100-150 kg; SP36 100 kg; KCl 75 kg.
+
+== Jadwal pemberian ==
+1. Dasar: pupuk kandang + seluruh SP36 + KCl, diaduk rata pada bedengan.
+2. Susulan pertama (10-14 hari setelah tanam): 1/2 dosis urea dilarutkan dan digembor.
+3. Susulan kedua (21-25 HST): sisanya urea. Berhenti memupuk minimal 7 hari sebelum panen demi keamanan residu nitrat.
+
+== Prinsip penting ==
+- Sayuran daun berakar dangkal (zona akar 15-30 cm) sehingga butuh penyiraman sering dengan volume kecil; tanah pasiran cepat kering dan hara mudah tercuci.
+- Gejala daun menguning merata pada tanaman muda seringkali bukan penyakit melainkan kekurangan nitrogen akibat pencucian hara saat penyiraman berlebihan.
+- Gunakan mulsa untuk menjaga kelembaban tanah pasiran dan menekan penguapan siang hari.
