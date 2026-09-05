@@ -208,8 +208,8 @@ function renderAnswer(result, decidedAction, routedTo) {
             `(simulasi, tercatat di database).`;
   } else if (akhir === "dieksekusi_dengan_perubahan") {
     const ex = result.eksekusi || {};
-    html += `<b>✏️ Dieksekusi setelah Anda ubah</b> — durasi final ` +
-            `${ex.duration_min} menit ≈ ${ex.volume_liter} L.`;
+    html += `<b>✏️ Dieksekusi setelah Anda ubah</b> — Zona ${ex.nama_zona ?? ""}, durasi final ` +
+            `${ex.duration_min ?? "?"} menit ≈ ${ex.volume_liter ?? "?"} L (tercatat di database).`;
   } else if (akhir === "ditolak_petani") {
     html += `<b>🚫 Rekomendasi ditolak.</b> Tidak ada eksekusi; keputusan ` +
             `Anda tercatat untuk evaluasi override rate.`;

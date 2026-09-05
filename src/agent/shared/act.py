@@ -26,9 +26,14 @@ def make_act_node(runtime: Any):
 
             raw = await exec_tool.ainvoke({"zone": zona, "duration_min": duration})
             try:
-                executed = json.loads(raw)
+                if isinstance(raw, list) and raw and isinstance(raw[0], dict) and "text" in raw[0]:
+                    executed = json.loads(raw[0]["text"])
+                elif isinstance(raw, dict):
+                    executed = raw
+                else:
+                    executed = json.loads(str(raw))
             except Exception:  # noqa: BLE001
-                executed = {"raw": raw}
+                executed = {"raw": raw, "duration_min": duration, "zona": zona}
 
             return {
                 "final_result": {
