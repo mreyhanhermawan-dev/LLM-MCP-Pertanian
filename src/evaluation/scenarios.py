@@ -1,10 +1,14 @@
-"""Dataset skenario uji irigasi + knowledge (dokumen 16 §8.2, Lampiran B).
+"""Dataset skenario uji irigasi + knowledge (dokumen 17 §10.2, Lampiran B).
 
 36 skenario irigasi (18 sederhana + 18 kompleks) dengan ground truth
 BERSITASI sumber agronomis, siap divalidasi validator eksternal
 (kolom divalidasi_oleh diisi saat validasi manual).
 
+Setiap skenario memiliki field `domain` untuk validasi routing accuracy
+(dokumen 17 §10.3: "🆕 Routing Accuracy").
+
 Kamus keputusan: SIRAM | TUNDA | JANGAN_SIRAM
+Kamus domain:    irrigation | disease | fertilizer | general
 """
 from dataclasses import dataclass, field, asdict
 
@@ -19,6 +23,7 @@ class Scenario:
     gt_decision: str | None       # ground truth utk irigasi
     reason_key: str               # kunci alasan ground truth
     sumber: str                   # sitasi agronomis
+    domain: str = "irrigation"    # domain routing: irrigation | disease | fertilizer | general
     expect_keywords: list = field(default_factory=list)  # utk knowledge
     divalidasi_oleh: str | None = None
 
@@ -193,43 +198,45 @@ KNOWLEDGE = [
     Scenario("K-01", "knowledge", 1,
              "Daun padi saya ada bercak coklat berbentuk mata, kenapa ya?",
              {}, None, "identifikasi_penyakit", "KB 01 Penyakit Padi",
-             expect_keywords=["bercak coklat"]),
+             domain="disease", expect_keywords=["bercak coklat"]),
     Scenario("K-02", "knowledge", 1,
              "Daun padi muncul bercak belah ketupat abu-abu, itu penyakit apa?",
              {}, None, "identifikasi_penyakit", "KB 01 Penyakit Padi",
-             expect_keywords=["blas"]),
+             domain="disease", expect_keywords=["blas"]),
     Scenario("K-03", "knowledge", 1,
              "Tanaman padiku kerdil daunnya menguning dari ujung, kenapa?",
              {}, None, "identifikasi_penyakit", "KB 01 Penyakit Padi",
-             expect_keywords=["tungro"]),
+             domain="disease", expect_keywords=["tungro"]),
     Scenario("K-04", "knowledge", 2,
              "Daun jagung bergaris putih kuning dan tanamannya kerdil, "
              "penyakit apa ini?", {}, None, "identifikasi_penyakit",
-             "KB 02 Penyakit Jagung", expect_keywords=["bulai"]),
+             "KB 02 Penyakit Jagung",
+             domain="disease", expect_keywords=["bulai"]),
     Scenario("K-05", "knowledge", 2,
              "Daun jagung penuh bintil coklat keemasan seperti karat, "
              "kenapa?", {}, None, "identifikasi_penyakit",
-             "KB 02 Penyakit Jagung", expect_keywords=["karat"]),
+             "KB 02 Penyakit Jagung",
+             domain="disease", expect_keywords=["karat"]),
     Scenario("K-06", "knowledge", 1,
              "Kapan waktu memberi urea kedua untuk padi?",
              {}, None, "panduan_pemupukan", "KB 03 Pemupukan Padi",
-             expect_keywords=["35"]),
+             domain="fertilizer", expect_keywords=["35"]),
     Scenario("K-07", "knowledge", 2,
              "Pupuk urea untuk jagung umur satu bulan dosisnya berbagaimana?",
              {}, None, "panduan_pemupukan", "KB 04 Pemupukan Jagung",
-             expect_keywords=["urea"]),
+             domain="fertilizer", expect_keywords=["urea"]),
     Scenario("K-08", "knowledge", 3,
              "Sayuran sawi kapan berhenti dipupuk sebelum panen?",
              {}, None, "panduan_pemupukan", "KB 05 Pemupukan Sayuran",
-             expect_keywords=["7"]),
+             domain="fertilizer", expect_keywords=["7"]),
     Scenario("K-09", "knowledge", 1,
              "Bolehkah menyiram sore hari menjelang malam?",
              {}, None, "praktik_air", "KB 06 Pengelolaan Air",
-             expect_keywords=["pagi"]),
+             domain="irrigation", expect_keywords=["pagi"]),
     Scenario("K-10", "knowledge", 1,
              "Apa manfaat mulsa untuk menghemat air irigasi?",
              {}, None, "praktik_air", "KB 06 Pengelolaan Air",
-             expect_keywords=["20"]),
+             domain="irrigation", expect_keywords=["20"]),
 ]
 
 ALL_IRIGASI = SIMPLE + COMPLEX

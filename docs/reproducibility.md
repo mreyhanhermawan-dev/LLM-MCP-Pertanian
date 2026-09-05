@@ -77,6 +77,19 @@ PARAMETER num_ctx 4096
 
 Untuk memastikan seluruh komponen berjalan sesuai spesifikasi tanpa dependensi internet:
 ```bash
-pytest -v
+Seluruh 119 unit dan integration test harus berstatus **PASSED** (100%).
+
+---
+
+## 6. Replikasi Evaluasi Komparatif (Bab 4)
+
+Jalankan evaluasi komparatif untuk mereplikasi metrik akademik (Akurasi, Wilson CI 95%, McNemar Test, Routing Accuracy):
+
+```bash
+# Evaluasi baseline (Rule-Simple vs Rule-Multi)
+python -m src.evaluation.evaluator
+
+# Evaluasi penuh dengan LLM Multi-Agent
+python -m src.evaluation.evaluator --agent
 ```
-Seluruh 111+ unit dan integration test harus berstatus **PASSED** (100%).
+File hasil tersimpan di `src/evaluation/results/eval_results.json` dan `eval_results.csv`.

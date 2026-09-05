@@ -1,7 +1,7 @@
-"""Uji end-to-end agent dengan LLM ASLI (Ollama qwen2.5:3b).
+"""Uji end-to-end agent multi-agent dengan LLM ASLI (Ollama qwen2.5:3b).
 
-Membuktikan rantai penuh: classify -> gather (tool-calling dinamis via MCP
-stdio) -> analyze -> interrupt HITL -> approve -> execute tercatat.
+Membuktikan rantai penuh: Router → Specialist (gather + tool-calling dinamis
+via MCP stdio) → analyze → interrupt HITL → approve → execute tercatat.
 
 Jalankan: python scripts/test_agent_live.py [pertanyaan]
 """
@@ -12,7 +12,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.agent.graph import AgentSession, extract_final, extract_interrupt
+from src.agent.parent_graph import (
+    MultiAgentSession, extract_final, extract_interrupt,
+)
+
 
 
 async def main():

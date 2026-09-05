@@ -1,6 +1,10 @@
-"""Custom LangGraph StateGraph + helper runtime MCP (dokumen 16 §3-4).
+"""Custom LangGraph StateGraph (Legacy Single-Agent — Dokumen 16 §3-4).
 
-Wiring:
+CATATAN: Arsitektur utama saat ini adalah Multi-Agent Parent Graph
+pada `src.agent.parent_graph` (Dokumen 17). Modul ini dipertahankan
+sebagai baseline perbandingan single-agent dan pengujian regresi.
+
+Wiring Single-Agent:
     START -> classify -> gather <-> tools -> analyze -> review(interrupt)
           -> act -> END
 Checkpointer wajib agar interrupt() HITL dapat di-resume per thread_id.
