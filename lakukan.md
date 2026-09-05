@@ -1,29 +1,16 @@
-🔧 Saran 1: Strategi Migrasi ke Multi-Agent
-Karena kode single-agent sudah berfungsi, migrasi sebaiknya dilakukan secara incremental (bukan rewrite total):
+## ⚡ Saran 3: Perhatikan Latensi Model 3B
 
-Langkah migrasi yang direkomendasikan:
+Setiap LLM call di CPU-only memakan **5–15 detik**. Multi-agent menambah call:
 
-Tahap 1: Refactor state.py
-   └─ Tambahkan field baru: routed_to, routing_method, routing_confidence, agent_trace
-   └─ Field lama tetap dipertahankan (backward compatible)
-Tahap 2: Ekstrak Router Agent dari classify node
-   └─ Pindahkan logika keyword dari nodes.py → agent/router/keywords.py
-   └─ Buat agent/router/node.py (keyword + LLM fallback)
-   └─ Test router secara independen
-Tahap 3: Buat subgraph_factory.py
-   └─ Ekstrak pola gather → tools → analyze dari nodes.py saat ini
-   └─ Jadikan factory function yang parameterized (tools, prompts)
-Tahap 4: Buat 4 specialist sub-graphs
-   └─ Gunakan factory + prompt spesifik per domain
-   └─ Test per sub-graph secara independen
-Tahap 5: Assemble parent graph
-   └─ Refactor graph.py → parent_graph.py
-   └─ Wiring: router → conditional → specialists → human_review → act
-Tahap 6: Update API & Frontend
-   └─ Tambah field routed_to di response API
-   └─ Tampilkan indikator agent di frontend
-TIP
+```
+Single-agent:  classify(1) + gather(1-5) + analyze(1) = 3-7 calls
+Multi-agent:   router(0-1) + gather(1-5) + analyze(1) = 2-7 calls
+```
 
-Kunci sukses: Jangan hapus kode lama sebelum kode baru lolos test. Simpan graph.py lama sebagai backup sampai parent_graph.py terbukti berfungsi.
+### Optimasi yang bisa dilakukan:
+1. **Router keyword-first** — jika keyword match, skip LLM sepenuhnya (0 detik vs 5-15 detik)
+2. **Prompt yang lebih pendek** — domain-specific prompt lebih efisien karena LLM tidak perlu memproses instruksi domain lain
+3. **`num_ctx` yang tepat** — saat ini set 8192; jika prompt specialist lebih pendek, bisa turunkan per-agent untuk speed
+4. **Catat latensi per komponen** — gunakan `tracer.py` yang sudah ada, perluas untuk mencatat latensi router, gather, analyze secara terpisah
 
-lakukan ini
+---

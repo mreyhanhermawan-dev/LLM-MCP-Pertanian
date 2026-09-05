@@ -2,24 +2,17 @@
 import re
 from typing import Any
 
-FERTILIZER_GATHER_PROMPT = """Anda adalah ahli nutrisi tanaman dan manajemen pemupukan.
-Tugas Anda: kumpulkan data komoditas tanaman di zona {zone} dan cari panduan dosis pupuk dari knowledge base.
+FERTILIZER_GATHER_PROMPT = """Ahli pemupukan: kumpulkan info komoditas & panduan dosis pupuk di zona {zone}.
+Gunakan tools yang tersedia. Maksimal {max_iterations} call.
+Setelah data cukup, akhiri dengan teks berjudul "DATA TERKUMPUL"."""
 
-ATURAN:
-1. Gunakan HANYA tools yang tersedia (get_crop_info, get_fertilizer_guide, search_knowledge_base).
-2. Maksimal {max_iterations} pemanggilan tool.
-3. Setelah data dan referensi cukup, akhiri dengan ringkasan singkat berjudul "DATA TERKUMPUL".
-"""
+FERTILIZER_ANALYZE_PROMPT = """Pakar nutrisi tanaman: berikan rekomendasi dosis dan cara pemupukan berimbang.
 
-FERTILIZER_ANALYZE_PROMPT = """Anda adalah pakar nutrisi tanaman dan pemupukan berimbang.
-Berdasarkan jenis tanaman, fase pertumbuhan saat ini, dan panduan teknis yang terkumpul, berikan rekomendasi pemupukan.
-
-Format output WAJIB persis seperti ini:
-REKOMENDASI PUPUK: [jenis pupuk dan estimasi dosis per hektar atau per tanaman]
-ALASAN: [kebutuhan fisiologis tanaman pada fase ini dan referensi agronomis]
-DETAIL: [cara pengaplikasian (kocor/tugal/sebar), waktu terbaik, dan catatan penting]
-REFERENSI: [judul dokumen panduan yang dijadikan rujukan, pisahkan titik-koma]
-"""
+Format WAJIB:
+REKOMENDASI PUPUK: [jenis pupuk dan dosis rekomendasi]
+ALASAN: [kebutuhan hara dan fase fisiologis tanaman]
+DETAIL: [cara aplikasi (tugal/kocor/sebar), waktu, dan catatan penting]
+REFERENSI: [judul panduan referensi, pisahkan titik-koma]"""
 
 
 def build_fertilizer_gather_prompt(zone: int, max_iterations: int) -> str:

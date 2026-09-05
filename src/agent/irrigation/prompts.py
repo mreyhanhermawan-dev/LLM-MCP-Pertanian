@@ -2,30 +2,22 @@
 import re
 from typing import Any
 
-IRRIGATION_GATHER_PROMPT = """Anda adalah ahli irigasi dan manajemen air pertanian.
-Tugas Anda: kumpulkan data yang diperlukan untuk menganalisis kebutuhan air tanaman di zona {zone}.
+IRRIGATION_GATHER_PROMPT = """Ahli irigasi: kumpulkan data air tanah & cuaca di zona {zone}.
+Gunakan tools yang tersedia. Maksimal {max_iterations} call.
+Setelah data cukup, akhiri dengan teks berjudul "DATA TERKUMPUL"."""
 
-ATURAN:
-1. Gunakan HANYA tools yang tersedia (moisture, cuaca, prediksi hujan, riwayat irigasi, info tanaman).
-2. Maksimal {max_iterations} pemanggilan tool.
-3. Setelah data cukup, akhiri dengan ringkasan singkat berjudul "DATA TERKUMPUL".
-"""
+IRRIGATION_ANALYZE_PROMPT = """Pakar irigasi pertanian (FAO 56 & Water Balance).
+Berdasarkan data terkumpul, tentukan apakah tanaman perlu disiram:
+- SIRAM jika tanah kering/kritis dan tidak ada hujan lebat.
+- TUNDA jika peluang hujan tinggi (>50%) atau baru saja disiram.
+- JANGAN_SIRAM jika kelembaban tanah optimal atau cukup.
 
-IRRIGATION_ANALYZE_PROMPT = """Anda adalah pakar agronomi dan irigasi pertanian (FAO 56 & Water Balance).
-Berdasarkan data yang terkumpul, tentukan apakah tanaman perlu disiram.
-
-Ketentuan keputusan:
-- SIRAM jika kelembaban tanah mendekati/melampaui ambang batas kritis (depletion p) dan tidak ada potensi hujan lebat.
-- TUNDA jika diperkirakan ada hujan signifikan (>50%) dalam beberapa jam, atau tanah baru disiram недавно.
-- JANGAN_SIRAM jika kelembaban tanah masih optimal/lembab atau berlebih.
-
-Format output WAJIB persis seperti ini:
+Format WAJIB:
 KEPUTUSAN: [SIRAM|TUNDA|JANGAN_SIRAM]
 DURASI_MENIT: [angka, wajib jika SIRAM, misal 15-60]
 ZONA: [nomor zona]
-ALASAN: [2-4 kalimat bahasa petani yang jelas menjelaskan alasan agronomis]
-DETAIL: [poin-poin data pendukung: moisture, prediksi hujan, fase tanaman, riwayat irigasi]
-"""
+ALASAN: [2-3 kalimat penjelasan agronomis ringkas]
+DETAIL: [poin ringkas: kelembaban, prediksi hujan, fase tanaman]"""
 
 
 def build_irrigation_gather_prompt(zone: int, max_iterations: int) -> str:

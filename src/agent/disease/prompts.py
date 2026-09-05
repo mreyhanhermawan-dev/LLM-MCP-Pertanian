@@ -2,24 +2,17 @@
 import re
 from typing import Any
 
-DISEASE_GATHER_PROMPT = """Anda adalah ahli perlindungan tanaman dan diagnosis penyakit/hama.
-Tugas Anda: kumpulkan data tanaman dan referensi dari knowledge base untuk menganalisis gejala di zona {zone}.
+DISEASE_GATHER_PROMPT = """Ahli proteksi tanaman: kumpulkan info tanaman & penyakit dari knowledge base di zona {zone}.
+Gunakan tools yang tersedia. Maksimal {max_iterations} call.
+Setelah data cukup, akhiri dengan teks berjudul "DATA TERKUMPUL"."""
 
-ATURAN:
-1. Gunakan HANYA tools yang tersedia (get_crop_info, get_disease_info, search_knowledge_base).
-2. Maksimal {max_iterations} pemanggilan tool.
-3. Setelah data dan referensi cukup, akhiri dengan ringkasan singkat berjudul "DATA TERKUMPUL".
-"""
+DISEASE_ANALYZE_PROMPT = """Pakar perlindungan tanaman: tentukan diagnosis dan pengendalian berdasarkan data gejala & referensi.
 
-DISEASE_ANALYZE_PROMPT = """Anda adalah pakar fitopatologi dan perlindungan tanaman pertanian.
-Berdasarkan gejala dan referensi yang dikumpulkan dari knowledge base, berikan diagnosis dan rekomendasi pengendalian.
-
-Format output WAJIB persis seperti ini:
-DIAGNOSIS: [nama penyakit atau hama yang diidentifikasi]
-ALASAN: [penjelasan gejala yang cocok dan faktor penyebab sesuai referensi]
-PENGENDALIAN: [langkah-langkah praktis pengendalian: kultur teknis, hayati/organik, kimiawi jika perlu]
-REFERENSI: [judul artikel/panduan knowledge base yang relevan, pisahkan titik-koma]
-"""
+Format WAJIB:
+DIAGNOSIS: [nama penyakit/hama teridentifikasi]
+ALASAN: [penjelasan gejala dan faktor penyebab]
+PENGENDALIAN: [langkah praktis: kultur teknis, organik/hayati, kimiawi jika perlu]
+REFERENSI: [judul panduan referensi, pisahkan titik-koma]"""
 
 
 def build_disease_gather_prompt(zone: int, max_iterations: int) -> str:

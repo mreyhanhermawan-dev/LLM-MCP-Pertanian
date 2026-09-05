@@ -34,6 +34,7 @@ from src.config import (
     MCP_SERVER_PATH,
     OLLAMA_BASE_URL,
     OLLAMA_MODEL,
+    OLLAMA_NUM_CTX,
     RECURSION_LIMIT,
 )
 
@@ -53,16 +54,47 @@ def route_to_specialist(state: dict[str, Any]) -> str:
     return dest
 
 
+def make_resilient_specialist_node(specialist_graph: Any, specialist_name: str, fallback_graph: Any):
+    """Membungkus specialist graph dengan fallback otomatis ke General Agent jika terjadi kegagalan (dokumen 17 §4.4)."""
+    async def _node(state: dict[str, Any]) -> dict[str, Any]:
+        try:
+            if hasattr(specialist_graph, "ainvoke"):
+                return await specialist_graph.ainvoke(state)
+            return await specialist_graph(state)
+        except Exception as e:
+            trace = list(state.get("agent_trace") or [])
+            trace.append({
+                "agent": specialist_name,
+                "status": "failed",
+                "error": f"{type(e).__name__}: {e}",
+                "fallback_to": "general",
+            })
+            state_with_fallback = dict(state)
+            state_with_fallback["agent_trace"] = trace
+            # Eksekusi General Agent sebagai fallback yang tangguh
+            if hasattr(fallback_graph, "ainvoke"):
+                raw_result = await fallback_graph.ainvoke(state_with_fallback)
+            else:
+                raw_result = await fallback_graph(state_with_fallback)
+            result = dict(raw_result)
+            result["routed_to"] = "general"
+            return result
+
+    return _node
+
+
 def build_parent_graph(runtime: AgentRuntime, checkpointer=None):
     """Membangun Parent Graph Multi-Agent dengan supervisor pattern."""
     parent = StateGraph(AgentState)
 
+    general_sub = build_general_subgraph(runtime)
+
     # 1. Daftarkan Nodes
     parent.add_node("router", make_router_node(runtime))
-    parent.add_node("irrigation", build_irrigation_subgraph(runtime))
-    parent.add_node("disease", build_disease_subgraph(runtime))
-    parent.add_node("fertilizer", build_fertilizer_subgraph(runtime))
-    parent.add_node("general", build_general_subgraph(runtime))
+    parent.add_node("irrigation", make_resilient_specialist_node(build_irrigation_subgraph(runtime), "irrigation", general_sub))
+    parent.add_node("disease", make_resilient_specialist_node(build_disease_subgraph(runtime), "disease", general_sub))
+    parent.add_node("fertilizer", make_resilient_specialist_node(build_fertilizer_subgraph(runtime), "fertilizer", general_sub))
+    parent.add_node("general", general_sub)
     parent.add_node("human_review", human_review)
     parent.add_node("act", make_act_node(runtime))
 
@@ -115,7 +147,7 @@ class MultiAgentSession:
             model=self.model_name,
             base_url=OLLAMA_BASE_URL,
             temperature=AGENT_TEMPERATURE,
-            num_ctx=8192,
+            num_ctx=OLLAMA_NUM_CTX,
         )
         tools = await self.client.get_tools()
         by_name = {t.name: t for t in tools}

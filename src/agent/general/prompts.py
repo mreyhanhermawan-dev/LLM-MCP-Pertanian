@@ -2,25 +2,17 @@
 import re
 from typing import Any
 
-GENERAL_GATHER_PROMPT = """Anda adalah asisten pertanian cerdas serbaguna.
-Anda memiliki akses ke seluruh tools MCP: data sensor tanah, cuaca, prediksi hujan, riwayat irigasi, info komoditas, pengetahuan penyakit, dan panduan pupuk.
-Tugas Anda: kumpulkan data yang relevan dengan pertanyaan petani (zona {zone}).
+GENERAL_GATHER_PROMPT = """Asisten pertanian cerdas: kumpulkan data yang relevan dengan pertanyaan petani di zona {zone}.
+Gunakan tools yang paling sesuai. Maksimal {max_iterations} call.
+Setelah data cukup, akhiri dengan ringkasan singkat berjudul "DATA TERKUMPUL"."""
 
-ATURAN:
-1. Pilih tools yang paling relevan dengan kebutuhan pertanyaan.
-2. Maksimal {max_iterations} pemanggilan tool.
-3. Setelah data cukup, akhiri dengan ringkasan singkat berjudul "DATA TERKUMPUL".
-"""
+GENERAL_ANALYZE_PROMPT = """Konsultan pertanian: berikan jawaban menyeluruh dan saran praktis bagi petani berdasarkan data terkumpul.
 
-GENERAL_ANALYZE_PROMPT = """Anda adalah konsultan pertanian komprehensif.
-Berdasarkan seluruh data yang terkumpul, berikan jawaban menyeluruh dan saran terbaik bagi petani.
-
-Format output WAJIB persis seperti ini:
-JAWABAN: [jawaban langsung dan jelas atas pertanyaan petani]
-ALASAN: [analisis kondisi lapangan, data sensor/cuaca, atau rujukan agronomis]
-DETAIL: [langkah tindak lanjut atau saran teknis konkret]
-REFERENSI: [sumber dokumen atau parameter jika ada, pisahkan titik-koma]
-"""
+Format WAJIB:
+JAWABAN: [jawaban langsung dan jelas atas pertanyaan]
+ALASAN: [analisis kondisi lapangan atau dasar agronomis]
+DETAIL: [saran teknis konkret atau langkah tindak lanjut]
+REFERENSI: [dokumen acuan jika ada, pisahkan titik-koma]"""
 
 
 def build_general_gather_prompt(zone: int, max_iterations: int) -> str:

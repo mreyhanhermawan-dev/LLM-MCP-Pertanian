@@ -1,0 +1,16 @@
+[
+  {
+    "agent": "router",
+    "routed_to": "irrigation",
+    "method": "keyword",
+    "confidence": 1.0,
+    "duration_ms": 0.13
+  },
+  {
+    "agent": "irrigation",
+    "duration_ms": 1.27,
+    "gather_duration_ms": 4.31,
+    "analyze_duration_ms": 1.27,
+    "tool_calls_count": 2
+  }
+]

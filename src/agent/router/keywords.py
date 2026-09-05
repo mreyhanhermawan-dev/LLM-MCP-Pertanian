@@ -6,17 +6,20 @@ ROUTING_KEYWORDS: dict[str, list[str]] = {
     "irrigation": [
         "siram", "irigasi", "air", "kering", "basah", "moisture",
         "kelembaban tanah", "penyiraman", "genangan", "debit",
-        "kelembaban", "hujan"
+        "kelembaban", "hujan", "pengairan", "mengairi", "drainase",
+        "pompa", "toren", "kekeringan"
     ],
     "disease": [
         "penyakit", "hama", "busuk", "layu", "bercak", "kuning",
         "wereng", "ulat", "jamur", "virus", "bakteri", "gejala",
-        "karat", "bulai", "blas", "tungro", "thrips", "kutu", "menguning"
+        "karat", "bulai", "blas", "tungro", "thrips", "kutu", "menguning",
+        "fungisida", "insektisida", "pestisida", "kutu kebul", "patogen", "keriting daun"
     ],
     "fertilizer": [
         "pupuk", "pemupukan", "npk", "urea", "kompos", "nutrisi",
         "unsur hara", "defisiensi", "kekurangan", "dosis", "hara",
-        "sp36", "kcl", "nitrogen", "fosfor", "kalium"
+        "sp36", "kcl", "nitrogen", "fosfor", "kalium",
+        "pupuk kandang", "phonska", "za", "pembenah tanah", "organik", "rabuk"
     ],
 }
 

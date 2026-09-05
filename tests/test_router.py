@@ -9,6 +9,37 @@ from src.agent.router.keywords import detect_zone, keyword_classify, normalize_c
 from src.agent.router.node import make_router_node
 
 
+@pytest.mark.parametrize(
+    ("query", "expected_domain"),
+    [
+        # Irrigation queries (6 queries)
+        ("Apakah zona 1 perlu disiram?", "irrigation"),
+        ("Cek kelembaban tanah dan debit genangan", "irrigation"),
+        ("Berapa debit air irigasi untuk petak ini?", "irrigation"),
+        ("Kondisi tanah sangat kering dan butuh penyiraman segera", "irrigation"),
+        ("Bagaimana kondisi kelembaban lahan hari ini?", "irrigation"),
+        ("Apakah hari ini turun hujan di lahan zona 2?", "irrigation"),
+        # Disease queries (6 queries)
+        ("Daun padi berbercak coklat dan layu", "disease"),
+        ("Ada serangan hama wereng coklat di petak sawah", "disease"),
+        ("Tanaman jagung terserang bulai dan daun menguning", "disease"),
+        ("Batang tanaman membusuk akibat infeksi jamur", "disease"),
+        ("Daun keriting akibat hama thrips dan kutu daun", "disease"),
+        ("Apakah ada gejala penyakit blas pada daun padi?", "disease"),
+        # Fertilizer queries (6 queries)
+        ("Berapa dosis pupuk urea untuk tanaman jagung?", "fertilizer"),
+        ("Kapan waktu pemupukan NPK terbaik?", "fertilizer"),
+        ("Tanaman tampak kerdil karena kekurangan unsur hara nitrogen", "fertilizer"),
+        ("Rekomendasi takaran pupuk kompos untuk lahan cabai", "fertilizer"),
+        ("Apakah tanaman mengalami defisiensi kalium?", "fertilizer"),
+        ("Berapa kebutuhan pupuk sp36 per hektar?", "fertilizer"),
+    ],
+)
+def test_keyword_classify_parametrized_10plus_queries(query, expected_domain):
+    """Pengujian 10+ query ke domain yang benar melalui keyword matching (dokumen 17 §4.1)."""
+    assert keyword_classify(query) == expected_domain
+
+
 def test_keyword_classify_irrigation():
     assert keyword_classify("Apakah zona 1 perlu disiram?") == "irrigation"
     assert keyword_classify("Cek kelembaban tanah dan genangan air") == "irrigation"
@@ -31,10 +62,18 @@ def test_keyword_classify_ambiguous():
     assert keyword_classify("Halo selamat pagi") is None
 
 
-def test_detect_zone():
-    assert detect_zone("Cek zona 2 sekarang") == 2
-    assert detect_zone("kelembaban zona 5") == 5
-    assert detect_zone("kondisi tanaman hari ini") == 1  # default
+@pytest.mark.parametrize(
+    ("query", "expected_zone"),
+    [
+        ("Cek zona 2 sekarang", 2),
+        ("kelembaban zona 5", 5),
+        ("Kondisi ZONA 8 hari ini", 8),
+        ("zona12 butuh air", 12),
+        ("kondisi tanaman hari ini", 1),  # default jika tidak ada kata zona
+    ],
+)
+def test_detect_zone_parametrized(query, expected_zone):
+    assert detect_zone(query) == expected_zone
 
 
 def test_normalize_category():

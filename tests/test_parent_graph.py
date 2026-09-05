@@ -174,3 +174,38 @@ def test_parent_multi_agent_disease_routing(runtime_irrigation):
     result2 = resume_parent(graph, "t-dis-1", {"action": "approve"})
     final = extract_final(result2)
     assert final["keputusan_akhir"] == "ditolak_petani" or final["rekomendasi_awal"]["tipe"] == "penyakit"
+
+
+def test_parent_multi_agent_specialist_failure_fallback_to_general(runtime_irrigation):
+    """Jika specialist agent mengalami kegagalan/error, parent graph harus fallback ke General Agent (dokumen 17 §4.4)."""
+    from unittest.mock import AsyncMock, MagicMock
+    from src.agent.parent_graph import make_resilient_specialist_node
+
+    # Mock failing specialist
+    failing_specialist = MagicMock()
+    failing_specialist.ainvoke = AsyncMock(side_effect=RuntimeError("Koneksi sensor irigasi terputus"))
+
+    # Mock fallback general agent
+    fallback_general = MagicMock()
+    fallback_general.ainvoke = AsyncMock(return_value={
+        "recommendation": {"tipe": "umum", "jawaban": "Saran umum darurat saat sensor offline"},
+        "explanation": "Fallback general aktif.",
+        "agent_trace": [],
+    })
+
+    resilient_node = make_resilient_specialist_node(failing_specialist, "irrigation", fallback_general)
+
+    state = {"query": "Siram zona 1", "agent_trace": [{"agent": "router"}]}
+    result = asyncio.run(resilient_node(state))
+
+    assert result["routed_to"] == "general"
+    assert result["recommendation"]["jawaban"] == "Saran umum darurat saat sensor offline"
+
+    # Verifikasi failure tercatat di agent_trace
+    fallback_call_state = fallback_general.ainvoke.call_args[0][0]
+    traces = fallback_call_state["agent_trace"]
+    failed_trace = next((t for t in traces if t.get("agent") == "irrigation"), None)
+    assert failed_trace is not None
+    assert failed_trace["status"] == "failed"
+    assert failed_trace["fallback_to"] == "general"
+    assert "Koneksi sensor irigasi terputus" in failed_trace["error"]

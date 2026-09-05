@@ -27,6 +27,8 @@ class AgentState(TypedDict):
     # data & keputusan
     sensor_data: dict               # ringkasan hasil tool call utk UI HITL
     tool_call_log: list[dict]       # tracer: nama/args/durasi tiap tool call
+    latency_breakdown: dict         # tracer: rincian latensi router/gather/tools/analyze
+    gather_duration_ms: float       # tracer: durasi fase gather
     recommendation: dict            # {keputusan, duration_min?, zona?, referensi?}
     explanation: str
 

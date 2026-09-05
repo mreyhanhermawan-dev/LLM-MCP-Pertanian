@@ -34,6 +34,7 @@ def build_specialist_subgraph(
 
     # 1. Node gather
     async def gather_node(state: dict[str, Any]) -> dict[str, Any]:
+        t0_gather = time.perf_counter()
         zone = state.get("zone_hint", 1)
         msgs = list(state.get("messages") or [])
         if not msgs:
@@ -43,9 +44,14 @@ def build_specialist_subgraph(
             ]
         resp = await bound_llm.ainvoke(msgs)
         new_rounds = 1 if getattr(resp, "tool_calls", None) else 0
+        gather_dur = round((time.perf_counter() - t0_gather) * 1000, 2)
+
+        # Akumulasikan durasi gather
+        prev_gather_ms = state.get("gather_duration_ms", 0.0)
         return {
             "messages": [resp],
             "tool_rounds": state.get("tool_rounds", 0) + new_rounds,
+            "gather_duration_ms": round(prev_gather_ms + gather_dur, 2),
         }
 
     # 2. Router setelah gather
@@ -61,7 +67,7 @@ def build_specialist_subgraph(
 
     # 3. Node analyze
     async def analyze_node(state: dict[str, Any]) -> dict[str, Any]:
-        t0 = time.perf_counter()
+        t0_analyze = time.perf_counter()
         transcript, sensor_data, call_log = [], {}, []
 
         for msg in state.get("messages") or []:
@@ -74,7 +80,12 @@ def build_specialist_subgraph(
                 sensor_data.setdefault(msg.name, []).append(payload)
             elif getattr(msg, "tool_calls", None):
                 for tc in msg.tool_calls:
-                    call_log.append({"tool": tc["name"], "args": tc["args"]})
+                    call_log.append({
+                        "agent_name": specialist_name,
+                        "tool": tc["name"],
+                        "args": tc["args"],
+                        "status": "ok",
+                    })
 
         zone = state.get("zone_hint", 1)
         prompt_content = (
@@ -96,14 +107,21 @@ def build_specialist_subgraph(
 
         explanation = rec.get("alasan") or rec.get("jawaban") or resp.content
 
-        duration_ms = round((time.perf_counter() - t0) * 1000, 2)
+        analyze_dur_ms = round((time.perf_counter() - t0_analyze) * 1000, 2)
+        gather_dur_ms = state.get("gather_duration_ms", 0.0)
+
         trace_entry = {
             "agent": specialist_name,
-            "duration_ms": duration_ms,
+            "duration_ms": analyze_dur_ms,
+            "gather_duration_ms": gather_dur_ms,
+            "analyze_duration_ms": analyze_dur_ms,
             "tool_calls_count": len(call_log),
         }
         trace = list(state.get("agent_trace") or [])
         trace.append(trace_entry)
+
+        from src.agent.tracer import calculate_latency_breakdown
+        breakdown = calculate_latency_breakdown(trace)
 
         return {
             "recommendation": rec,
@@ -111,6 +129,7 @@ def build_specialist_subgraph(
             "sensor_data": sensor_data,
             "tool_call_log": call_log,
             "agent_trace": trace,
+            "latency_breakdown": breakdown,
         }
 
     # Assembling sub-graph

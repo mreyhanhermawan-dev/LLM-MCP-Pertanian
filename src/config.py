@@ -17,6 +17,8 @@ def _path(env_key: str, default: str) -> Path:
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 AGENT_TEMPERATURE = float(os.getenv("AGENT_TEMPERATURE", "0"))
+OLLAMA_NUM_CTX = int(os.getenv("OLLAMA_NUM_CTX", "4096"))
+ROUTER_NUM_CTX = int(os.getenv("ROUTER_NUM_CTX", "2048"))
 
 # Lokasi lahan (default: Jatinangor, Sumedang)
 NASA_LAT = float(os.getenv("NASA_LAT", "-6.9380"))
