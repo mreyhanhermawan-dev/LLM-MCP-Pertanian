@@ -33,8 +33,8 @@ KB_DIR = _path("KB_DIR", "data/knowledge_base")
 NASA_CACHE_DIR = _path("NASA_CACHE_DIR", "data/nasa_power")
 
 # Guard agent
-MAX_TOOL_ITERATIONS = int(os.getenv("MAX_TOOL_ITERATIONS", "3"))
-LLM_TIMEOUT_S = int(os.getenv("LLM_TIMEOUT_S", "45"))
+MAX_TOOL_ITERATIONS = int(os.getenv("MAX_TOOL_ITERATIONS", "2"))
+LLM_TIMEOUT_S = int(os.getenv("LLM_TIMEOUT_S", "180"))
 RECURSION_LIMIT = int(os.getenv("RECURSION_LIMIT", "30"))
 ROUTER_CONFIDENCE_THRESHOLD = float(os.getenv("ROUTER_CONFIDENCE_THRESHOLD", "0.6"))
 NASA_HTTP_TIMEOUT_S = float(os.getenv("NASA_HTTP_TIMEOUT_S", "3"))

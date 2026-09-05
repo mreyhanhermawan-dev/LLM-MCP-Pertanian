@@ -23,16 +23,16 @@ def parse_disease_output(text: str, default_zone: int = 1) -> dict[str, Any]:
     """Parser output terstruktur untuk penyakit tanaman."""
     rec: dict[str, Any] = {"tipe": "penyakit", "zona": default_zone}
 
-    m_diag = re.search(r"DIAGNOSIS\s*:\s*(.+?)(?:\nALASAN|\nPENGENDALIAN|$)", text, re.I | re.S)
+    m_diag = re.search(r"\*{0,2}DIAGNOSIS\*{0,2}\s*:\s*(.+?)(?:\n\*{0,2}ALASAN|\n\*{0,2}PENGENDALIAN|$)", text, re.I | re.S)
     rec["diagnosis"] = m_diag.group(1).strip() if m_diag else "Diagnosis memerlukan observasi lapangan"
 
-    m_reason = re.search(r"ALASAN\s*:\s*(.+?)(?:\nPENGENDALIAN|\nREFERENSI|$)", text, re.I | re.S)
+    m_reason = re.search(r"\*{0,2}ALASAN\*{0,2}\s*:\s*(.+?)(?:\n\*{0,2}PENGENDALIAN|\n\*{0,2}REFERENSI|$)", text, re.I | re.S)
     rec["alasan"] = m_reason.group(1).strip() if m_reason else text.strip()
 
-    m_ctrl = re.search(r"PENGENDALIAN\s*:\s*(.+?)(?:\nREFERENSI|$)", text, re.I | re.S)
+    m_ctrl = re.search(r"\*{0,2}PENGENDALIAN\*{0,2}\s*:\s*(.+?)(?:\n\*{0,2}REFERENSI|$)", text, re.I | re.S)
     rec["saran_aksi"] = m_ctrl.group(1).strip() if m_ctrl else ""
 
-    m_ref = re.search(r"REFERENSI\s*:\s*(.+)", text, re.I | re.S)
+    m_ref = re.search(r"\*{0,2}REFERENSI\*{0,2}\s*:\s*(.+)", text, re.I | re.S)
     if m_ref:
         refs = [r.strip() for r in m_ref.group(1).split(";") if r.strip()]
         rec["referensi"] = refs

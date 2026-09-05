@@ -37,7 +37,8 @@ def build_specialist_subgraph(
         t0_gather = time.perf_counter()
         zone = state.get("zone_hint", 1)
         msgs = list(state.get("messages") or [])
-        if not msgs:
+        is_first_round = not msgs
+        if is_first_round:
             msgs = [
                 SystemMessage(content=gather_prompt_fn(zone, max_iterations)),
                 HumanMessage(content=state["query"]),
@@ -51,8 +52,9 @@ def build_specialist_subgraph(
 
         # Akumulasikan durasi gather
         prev_gather_ms = state.get("gather_duration_ms", 0.0)
+        out_messages = [msgs[0], msgs[1], resp] if is_first_round else [resp]
         return {
-            "messages": [resp],
+            "messages": out_messages,
             "tool_rounds": state.get("tool_rounds", 0) + new_rounds,
             "gather_duration_ms": round(prev_gather_ms + gather_dur, 2),
         }

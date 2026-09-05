@@ -27,23 +27,27 @@ def build_irrigation_gather_prompt(zone: int, max_iterations: int) -> str:
 def parse_irrigation_output(text: str, default_zone: int = 1) -> dict[str, Any]:
     """Parser output terstruktur untuk irigasi."""
     rec: dict[str, Any] = {"tipe": "irigasi"}
-    m = re.search(r"KEPUTUSAN\s*:\s*(SIRAM|TUNDA|JANGAN_SIRAM|JANGAN SIRAM)", text, re.I)
+    m = re.search(r"\*{0,2}KEPUTUSAN\*{0,2}\s*:\s*\[?(SIRAM|TUNDA|JANGAN_SIRAM|JANGAN SIRAM)\]?", text, re.I)
     if not m:
-        return {"tipe": "irigasi", "keputusan": "TIDAK_TERPARSE", "mentah": text, "zona": default_zone}
-
-    decision_raw = m.group(1).upper().replace(" ", "_")
+        m_fallback = re.search(r"\b(SIRAM|TUNDA|JANGAN_SIRAM)\b", text, re.I)
+        if m_fallback:
+            decision_raw = m_fallback.group(1).upper()
+        else:
+            return {"tipe": "irigasi", "keputusan": "TIDAK_TERPARSE", "mentah": text, "zona": default_zone}
+    else:
+        decision_raw = m.group(1).upper().replace(" ", "_")
     rec["keputusan"] = decision_raw
 
-    m_dur = re.search(r"DURASI_MENIT\s*:\s*(\d+)", text, re.I)
+    m_dur = re.search(r"\*{0,2}DURASI_MENIT\*{0,2}\s*:\s*\[?(\d+)\]?", text, re.I)
     rec["duration_min"] = int(m_dur.group(1)) if m_dur else (20 if decision_raw == "SIRAM" else None)
 
-    m_zone = re.search(r"ZONA\s*:\s*(\d+)", text, re.I)
+    m_zone = re.search(r"\*{0,2}ZONA\*{0,2}\s*:\s*\[?(\d+)\]?", text, re.I)
     rec["zona"] = int(m_zone.group(1)) if m_zone else default_zone
 
-    m_reason = re.search(r"ALASAN\s*:\s*(.+?)(?:\nDETAIL|\nZONA|$)", text, re.I | re.S)
+    m_reason = re.search(r"\*{0,2}ALASAN\*{0,2}\s*:\s*(.+?)(?:\n\*{0,2}DETAIL|\n\*{0,2}ZONA|$)", text, re.I | re.S)
     rec["alasan"] = m_reason.group(1).strip() if m_reason else text.strip()
 
-    m_detail = re.search(r"DETAIL\s*:\s*(.+)", text, re.I | re.S)
+    m_detail = re.search(r"\*{0,2}DETAIL\*{0,2}\s*:\s*(.+)", text, re.I | re.S)
     rec["detail"] = m_detail.group(1).strip() if m_detail else ""
 
     return rec
