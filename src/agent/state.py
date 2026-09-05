@@ -9,7 +9,13 @@ class AgentState(TypedDict):
     query: str
     thread_id: str
 
-    # hasil klasifikasi hybrid (dokumen 16 §4)
+    # multi-agent routing (dokumen 17 §4-5)
+    routed_to: str                  # irrigation | disease | fertilizer | general
+    routing_method: str             # keyword | llm | fallback
+    routing_confidence: float       # 0.0 - 1.0
+    agent_trace: list[dict]         # riwayat durasi dan urutan agent yang aktif
+
+    # hasil klasifikasi hybrid (dokumen 16 §4 - backward compatibility)
     query_type: str                 # irigasi | penyakit | pemupukan | umum
     zone_hint: int                  # zona terdeteksi dari query (default 1)
     candidate_tools: list[str]      # subset nama tools kandidat utk gather
@@ -29,3 +35,8 @@ class AgentState(TypedDict):
 
     # output akhir
     final_result: dict | None
+
+
+# Alias sesuai penamaan Dokumen 17
+AgriState = AgentState
+

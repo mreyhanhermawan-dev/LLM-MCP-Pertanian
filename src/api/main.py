@@ -10,22 +10,25 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from src.agent.graph import (
-    AgentSession, extract_final, extract_interrupt,
+from src.agent.parent_graph import (
+    MultiAgentSession,
+    extract_final,
+    extract_interrupt,
 )
 from src.config import ROOT_DIR
 from src.mcp_server.database import get_irrigation_history, list_zones
 
-session: AgentSession | None = None
+session: MultiAgentSession | None = None
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global session
-    async with AgentSession() as s:
+    async with MultiAgentSession() as s:
         session = s
         yield
     session = None
+
 
 
 app = FastAPI(title="AI Agent Pertanian Cerdas",
@@ -55,14 +58,26 @@ async def post_query(body: QueryIn):
         raise HTTPException(500, f"Agent gagal: {e}") from e
 
     payload = extract_interrupt(result)
+    routed_to = (
+        (payload.get("agent_used") if payload else None)
+        or result.get("routed_to")
+        or "general"
+    )
     if payload:
-        return {"status": "menunggu_persetujuan", "thread_id": thread_id,
-                "review": payload}
+        return {
+            "status": "menunggu_persetujuan",
+            "thread_id": thread_id,
+            "routed_to": routed_to,
+            "review": payload,
+        }
     final = extract_final(result) or {}
-    return {"status": "selesai", "thread_id": thread_id,
-            "result": final,
-            "explanation": (final.get("rekomendasi_awal") or {}).get(
-                "jawaban") or ""}
+    return {
+        "status": "selesai",
+        "thread_id": thread_id,
+        "routed_to": routed_to,
+        "result": final,
+        "explanation": (final.get("rekomendasi_awal") or {}).get("jawaban") or "",
+    }
 
 
 @app.post("/api/approve/{thread_id}")
@@ -78,11 +93,25 @@ async def post_decision(thread_id: str, body: DecisionIn):
     except Exception as e:  # noqa: BLE001
         raise HTTPException(400, f"Resume gagal (thread tidak valid?): {e}")
     payload = extract_interrupt(result)
+    routed_to = (
+        (payload.get("agent_used") if payload else None)
+        or result.get("routed_to")
+        or "general"
+    )
     if payload:
-        return {"status": "menunggu_persetujuan", "thread_id": thread_id,
-                "review": payload}
-    return {"status": "selesai", "thread_id": thread_id,
-            "result": extract_final(result)}
+        return {
+            "status": "menunggu_persetujuan",
+            "thread_id": thread_id,
+            "routed_to": routed_to,
+            "review": payload,
+        }
+    return {
+        "status": "selesai",
+        "thread_id": thread_id,
+        "routed_to": routed_to,
+        "result": extract_final(result),
+    }
+
 
 
 @app.get("/api/zones")

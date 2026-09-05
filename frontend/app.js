@@ -102,10 +102,11 @@ document.getElementById("query-form").onsubmit = async (ev) => {
     wait.remove();
     if (resp.status === "menunggu_persetujuan") {
       currentThreadId = resp.thread_id;
-      renderReview(resp.review);
+      renderReview(resp.review, resp.routed_to);
     } else {
-      renderAnswer(resp.result ?? {});
+      renderAnswer(resp.result ?? {}, null, resp.routed_to);
     }
+
   } catch (e) {
     wait.remove();
     addBubble("agent", `⚠️ ${e.message}`);
@@ -114,10 +115,29 @@ document.getElementById("query-form").onsubmit = async (ev) => {
   }
 };
 
-function renderReview(review) {
+// ------------------------------------------------------------- multi-agent badges
+const AGENT_INFO = {
+  irrigation: { label: "🌾 Irrigation Specialist", class: "agent-irrigation" },
+  disease: { label: "🦠 Plant Disease Specialist", class: "agent-disease" },
+  fertilizer: { label: "🧪 Fertilizer Specialist", class: "agent-fertilizer" },
+  general: { label: "🌐 General Assistant", class: "agent-general" },
+};
+
+function getAgentBadge(agentKey) {
+  const key = (agentKey || "general").toLowerCase();
+  const info = AGENT_INFO[key] || AGENT_INFO.general;
+  return `<span class="agent-tag ${info.class}">${info.label}</span>`;
+}
+
+function renderReview(review, routedTo) {
   const rec = review.recommendation || {};
   const tpl = document.getElementById("tpl-review");
   const node = tpl.content.cloneNode(true);
+  const agentKey = review.agent_used || routedTo || "irrigation";
+
+  node.querySelector(".card-head").innerHTML = `
+    ${getAgentBadge(agentKey)}<br>
+    ⏸️ Menunggu Keputusan Anda <small>(Human-in-the-Loop)</small>`;
 
   const keputusan = (rec.keputusan || "").toUpperCase();
   node.querySelector(".rec-line").innerHTML = `
@@ -167,7 +187,7 @@ async function decide(decision, cardNode) {
       method: "POST",
       body: JSON.stringify(decision),
     });
-    renderAnswer(resp.result ?? {}, decision.action);
+    renderAnswer(resp.result ?? {}, decision.action, resp.routed_to);
     loadZones();
     loadHistory(activeZone);
   } catch (e) {
@@ -175,10 +195,12 @@ async function decide(decision, cardNode) {
   }
 }
 
-function renderAnswer(result, decidedAction) {
+function renderAnswer(result, decidedAction, routedTo) {
   const rec = result.rekomendasi_awal || {};
   const akhir = result.keputusan_akhir;
-  let html = "";
+  const agentKey = result.agent_used || routedTo || rec.tipe || "general";
+  let html = `<div style="margin-bottom:6px">${getAgentBadge(agentKey)}</div>`;
+
   if (akhir === "dieksekusi") {
     const ex = result.eksekusi || {};
     html += `<b>✅ Irigasi dieksekusi</b> — Zona ${ex.nama_zona ?? ""}, ` +
@@ -208,6 +230,7 @@ function renderAnswer(result, decidedAction) {
   logBox().appendChild(card);
   card.scrollIntoView({ behavior: "smooth", block: "end" });
 }
+
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g,

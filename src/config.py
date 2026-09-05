@@ -30,7 +30,8 @@ NASA_CACHE_DIR = _path("NASA_CACHE_DIR", "data/nasa_power")
 # Guard agent
 MAX_TOOL_ITERATIONS = int(os.getenv("MAX_TOOL_ITERATIONS", "5"))
 LLM_TIMEOUT_S = int(os.getenv("LLM_TIMEOUT_S", "60"))
-RECURSION_LIMIT = int(os.getenv("RECURSION_LIMIT", "25"))
+RECURSION_LIMIT = int(os.getenv("RECURSION_LIMIT", "30"))
+ROUTER_CONFIDENCE_THRESHOLD = float(os.getenv("ROUTER_CONFIDENCE_THRESHOLD", "0.6"))
 
 # API server
 API_HOST = os.getenv("API_HOST", "127.0.0.1")
