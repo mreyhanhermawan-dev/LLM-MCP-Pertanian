@@ -23,7 +23,7 @@ async def main():
         "Apakah zona 2 perlu disiram hari ini?"
     print(f"Pertanyaan : {query}\n")
 
-    async with AgentSession() as sess:
+    async with MultiAgentSession() as sess:
         r1 = await sess.start(query, "live-test-1")
         payload = extract_interrupt(r1)
 

@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 from langchain_core.messages import AIMessage
 
-from src.agent.router.keywords import detect_zone, keyword_classify, normalize_category
+from src.agent.router.keywords import SPECIALIST_TOOLS, detect_zone, keyword_classify, normalize_category
 from src.agent.router.node import make_router_node
 
 
@@ -132,7 +132,8 @@ def test_router_node_llm_low_confidence_fallback_to_general():
 
     assert result["routed_to"] == "general"
     assert result["routing_confidence"] == 0.40
-    assert len(result["candidate_tools"]) == 9
+    assert result["candidate_tools"] == SPECIALIST_TOOLS["general"]
+    assert "execute_irrigation" not in result["candidate_tools"]
 
 
 def test_router_node_llm_failure_fallback_to_general():

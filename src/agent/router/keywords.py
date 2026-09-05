@@ -39,7 +39,7 @@ CATEGORY_ALIASES: dict[str, str] = {
 SPECIALIST_TOOLS: dict[str, list[str]] = {
     "irrigation": [
         "get_soil_moisture", "get_weather_current", "predict_rain",
-        "get_irrigation_history", "get_crop_info", "execute_irrigation"
+        "get_irrigation_history", "get_crop_info"
     ],
     "disease": [
         "get_crop_info", "get_disease_info", "search_knowledge_base"
@@ -49,7 +49,7 @@ SPECIALIST_TOOLS: dict[str, list[str]] = {
     ],
     "general": [
         "get_soil_moisture", "get_weather_current", "predict_rain",
-        "get_irrigation_history", "get_crop_info", "execute_irrigation",
+        "get_irrigation_history", "get_crop_info",
         "search_knowledge_base", "get_disease_info", "get_fertilizer_guide"
     ],
 }

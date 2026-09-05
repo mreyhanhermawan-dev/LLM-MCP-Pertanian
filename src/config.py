@@ -17,8 +17,11 @@ def _path(env_key: str, default: str) -> Path:
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 AGENT_TEMPERATURE = float(os.getenv("AGENT_TEMPERATURE", "0"))
-OLLAMA_NUM_CTX = int(os.getenv("OLLAMA_NUM_CTX", "4096"))
-ROUTER_NUM_CTX = int(os.getenv("ROUTER_NUM_CTX", "2048"))
+# Context dan output dibuat konservatif agar inference lokal CPU tidak terlalu lama.
+OLLAMA_NUM_CTX = int(os.getenv("OLLAMA_NUM_CTX", "2048"))
+ROUTER_NUM_CTX = int(os.getenv("ROUTER_NUM_CTX", "1024"))
+OLLAMA_NUM_PREDICT = int(os.getenv("OLLAMA_NUM_PREDICT", "256"))
+OLLAMA_KEEP_ALIVE = os.getenv("OLLAMA_KEEP_ALIVE", "10m")
 
 # Lokasi lahan (default: Jatinangor, Sumedang)
 NASA_LAT = float(os.getenv("NASA_LAT", "-6.9380"))
@@ -30,10 +33,11 @@ KB_DIR = _path("KB_DIR", "data/knowledge_base")
 NASA_CACHE_DIR = _path("NASA_CACHE_DIR", "data/nasa_power")
 
 # Guard agent
-MAX_TOOL_ITERATIONS = int(os.getenv("MAX_TOOL_ITERATIONS", "5"))
-LLM_TIMEOUT_S = int(os.getenv("LLM_TIMEOUT_S", "60"))
+MAX_TOOL_ITERATIONS = int(os.getenv("MAX_TOOL_ITERATIONS", "3"))
+LLM_TIMEOUT_S = int(os.getenv("LLM_TIMEOUT_S", "45"))
 RECURSION_LIMIT = int(os.getenv("RECURSION_LIMIT", "30"))
 ROUTER_CONFIDENCE_THRESHOLD = float(os.getenv("ROUTER_CONFIDENCE_THRESHOLD", "0.6"))
+NASA_HTTP_TIMEOUT_S = float(os.getenv("NASA_HTTP_TIMEOUT_S", "3"))
 
 # API server
 API_HOST = os.getenv("API_HOST", "127.0.0.1")

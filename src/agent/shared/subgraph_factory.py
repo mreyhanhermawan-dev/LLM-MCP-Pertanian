@@ -42,7 +42,10 @@ def build_specialist_subgraph(
                 SystemMessage(content=gather_prompt_fn(zone, max_iterations)),
                 HumanMessage(content=state["query"]),
             ]
-        resp = await bound_llm.ainvoke(msgs)
+        resp = await asyncio.wait_for(
+            bound_llm.ainvoke(msgs),
+            timeout=llm_timeout_s,
+        )
         new_rounds = 1 if getattr(resp, "tool_calls", None) else 0
         gather_dur = round((time.perf_counter() - t0_gather) * 1000, 2)
 

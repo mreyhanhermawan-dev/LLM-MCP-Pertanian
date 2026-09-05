@@ -15,7 +15,7 @@ from datetime import date, timedelta
 
 import httpx
 
-from src.config import NASA_CACHE_DIR, NASA_LAT, NASA_LON
+from src.config import NASA_CACHE_DIR, NASA_HTTP_TIMEOUT_S, NASA_LAT, NASA_LON
 
 BASE_URL = "https://power.larc.nasa.gov/api/temporal/daily/point"
 PARAMS = ["T2M", "T2M_MAX", "T2M_MIN", "RH2M", "PRECTOTCORR", "WS2M"]
@@ -86,7 +86,7 @@ def fetch_nasa_year(year: int) -> dict | None:
                 "end": end,
                 "format": "JSON",
             },
-            timeout=45.0,
+            timeout=NASA_HTTP_TIMEOUT_S,
         )
         resp.raise_for_status()
         raw = resp.json()["properties"]["parameter"]

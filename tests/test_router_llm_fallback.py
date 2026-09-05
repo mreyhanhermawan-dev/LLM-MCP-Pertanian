@@ -54,7 +54,8 @@ def test_greeting_no_keyword_triggers_llm():
     assert result["routed_to"] == "general"
     assert result["routing_method"] == "llm"
     assert result["routing_confidence"] == 0.90
-    assert len(result["candidate_tools"]) == 9
+    assert result["candidate_tools"] == SPECIALIST_TOOLS["general"]
+    assert "execute_irrigation" not in result["candidate_tools"]
     runtime.llm.ainvoke.assert_called_once()
 
 
@@ -98,7 +99,8 @@ def test_llm_low_confidence_fallback_to_general(low_confidence):
     assert result["routed_to"] == "general"
     assert result["routing_method"] == "llm"
     assert result["routing_confidence"] == low_confidence
-    assert len(result["candidate_tools"]) == 9
+    assert result["candidate_tools"] == SPECIALIST_TOOLS["general"]
+    assert "execute_irrigation" not in result["candidate_tools"]
 
 
 def test_llm_markdown_wrapped_json_parsing():
@@ -137,7 +139,8 @@ def test_llm_malformed_json_fallback():
     assert result["routed_to"] == "general"
     assert result["routing_method"] == "fallback"
     assert result["routing_confidence"] == 0.3
-    assert len(result["candidate_tools"]) == 9
+    assert result["candidate_tools"] == SPECIALIST_TOOLS["general"]
+    assert "execute_irrigation" not in result["candidate_tools"]
 
 
 def test_llm_timeout_fallback():
@@ -180,4 +183,5 @@ def test_llm_unknown_type_fallback():
     result = asyncio.run(node(state))
 
     assert result["routed_to"] == "general"
-    assert len(result["candidate_tools"]) == 9
+    assert result["candidate_tools"] == SPECIALIST_TOOLS["general"]
+    assert "execute_irrigation" not in result["candidate_tools"]

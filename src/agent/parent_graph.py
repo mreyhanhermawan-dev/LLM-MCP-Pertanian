@@ -33,8 +33,10 @@ from src.config import (
     AGENT_TEMPERATURE,
     MCP_SERVER_PATH,
     OLLAMA_BASE_URL,
+    OLLAMA_KEEP_ALIVE,
     OLLAMA_MODEL,
     OLLAMA_NUM_CTX,
+    OLLAMA_NUM_PREDICT,
     RECURSION_LIMIT,
 )
 
@@ -148,11 +150,14 @@ class MultiAgentSession:
             base_url=OLLAMA_BASE_URL,
             temperature=AGENT_TEMPERATURE,
             num_ctx=OLLAMA_NUM_CTX,
+            num_predict=OLLAMA_NUM_PREDICT,
+            keep_alive=OLLAMA_KEEP_ALIVE,
         )
         tools = await self.client.get_tools()
         by_name = {t.name: t for t in tools}
 
-        missing = [n for n in SPECIALIST_TOOLS["general"] if n not in by_name]
+        required_tools = [*SPECIALIST_TOOLS["general"], "execute_irrigation"]
+        missing = [n for n in required_tools if n not in by_name]
         if missing:
             raise RuntimeError(f"Tools MCP hilang: {missing}")
 
